@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="比卡超英文數字習字屋" />
+  <meta name="theme-color" content="#FFD400" />
+  <title>比卡超英文數字習字屋 — 英文大細楷及 0-100 數字四線格練習</title>
+  <style>
+    :root {
+      --bg: #FFFBEB;
+      --ink: #18181B;
+      --muted: #57534E;
+      --card: #FFFFFF;
+      --card-shadow: #18181B;
+      --pika-yellow: #FFD400;
+      --pika-yellow-bright: #FFE44D;
+      --pika-yellow-dark: #CA8A04;
+      --pika-black: #18181B;
+      --pika-black-soft: #27272A;
+      --pika-red: #EF4444;
+      --green: #22C55E;
+      --green-dark: #15803D;
+      --yellow: #FFD400;
+      --yellow-dark: #CA8A04;
+      --print-font: "Comic Sans MS", "Quicksand", "Nunito", "PingFang HK", "Noto Sans TC", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    body {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+    }
+
+    /* ==================== HOME PAGE ==================== */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--pika-yellow-bright) 0%, var(--pika-yellow) 100%);
+      color: var(--pika-black);
+      border: 3px solid var(--pika-black);
+      border-radius: 26px;
+      padding: 14px 18px;
+      box-shadow: 0 6px 0 var(--pika-black);
+    }
+
+    .hero-mascot {
+      width: 68px;
+      height: 68px;
+      flex: none;
+      background: #FFFDF5;
+      border: 2.5px solid var(--pika-black);
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 var(--pika-black);
+    }
+
+    .hero-title h1 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: 0.5px;
+      color: var(--pika-black);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-title p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pika-black-soft);
+      opacity: 0.92;
+    }
+
+    .hero-controls {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      background: var(--pika-black);
+      color: #FDE047;
+      border: 2px solid var(--pika-black);
+      border-radius: 16px;
+      padding: 7px 13px;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-btn {
+      background: #FFFFFF;
+      color: var(--pika-black);
+      border: 2px solid var(--pika-black);
+      border-radius: 14px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--pika-black);
+      transition: transform 0.1s;
+    }
+
+    .hero-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Category Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 16px 2px 10px;
+    }
+
+    .tab {
+      background: var(--card);
+      border: 2.5px solid var(--pika-black);
+      border-radius: 20px;
+      padding: 12px 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 4px 0 #EAB308;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.12s, background-color 0.15s;
+    }
+
+    .tab:active { transform: translateY(2px); }
+    .tab .ic { font-size: 26px; line-height: 1.1; }
+    .tab .sub { font-size: 12px; opacity: 0.85; font-weight: 700; }
+    .tab .cnt { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    .tab.on {
+      background: var(--pika-black);
+      color: var(--pika-yellow);
+      border-color: var(--pika-black);
+      box-shadow: 0 4px 0 var(--pika-yellow-dark);
+    }
+    .tab.on .sub { color: #FFFFFF; opacity: 0.92; }
+    .tab.on .cnt { color: #FEF08A; }
+
+    /* Number Range Filter Pills */
+    .range-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 2px 14px;
+    }
+
+    .range-pill {
+      background: var(--card);
+      color: var(--pika-black);
+      border: 2px solid #D4B95E;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #E5CF7B;
+      transition: transform 0.1s, background-color 0.15s;
+    }
+
+    .range-pill:active { transform: translateY(2px); }
+
+    .range-pill.on {
+      background: var(--pika-black);
+      color: var(--pika-yellow);
+      border-color: var(--pika-black);
+      box-shadow: 0 3px 0 var(--pika-yellow-dark);
+    }
+
+    /* Character / Number Card Grid */
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--pika-black);
+      margin: 14px 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 11px;
+    }
+
+    .word-grid.wide-cards {
+      grid-template-columns: repeat(auto-fill, minmax(114px, 1fr));
+    }
+
+    .word-card {
+      position: relative;
+      background: var(--card);
+      border: 2px solid var(--pika-black-soft);
+      border-radius: 18px;
+      padding: 8px 6px 6px;
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--pika-black);
+      transition: transform 0.1s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
+    }
+
+    .word-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--pika-black);
+    }
+
+    .word-card.done-card {
+      background: #FEF9C3;
+      border-color: var(--pika-black);
+      box-shadow: 0 4px 0 #EAB308;
+    }
+
+    .word-card svg {
+      width: 100%;
+      height: 76px;
+      display: block;
+    }
+
+    .word-card .star {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .home-footer {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .link-btn {
+      background: var(--pika-black);
+      color: var(--pika-yellow);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      box-shadow: 0 2px 0 var(--pika-yellow-dark);
+    }
+
+    /* ==================== PRACTICE PAGE ==================== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--card);
+      border: 2px solid var(--pika-black);
+      border-radius: 16px;
+      padding: 9px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--pika-black);
+      transition: transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--pika-black);
+    }
+
+    .btn.pika {
+      background: var(--pika-black);
+      color: var(--pika-yellow);
+      border-color: var(--pika-black);
+      box-shadow: 0 4px 0 var(--pika-yellow-dark);
+    }
+
+    .btn.green {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--pika-black);
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+
+    .btn.yellow {
+      background: var(--pika-yellow);
+      color: var(--pika-black);
+      border-color: var(--pika-black);
+      box-shadow: 0 4px 0 var(--pika-black);
+    }
+
+    .btn.sm {
+      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--pika-black);
+    }
+
+    .btn.sm.pika { box-shadow: 0 3px 0 var(--pika-yellow-dark); }
+    .btn.sm.green { box-shadow: 0 3px 0 var(--green-dark); }
+    .btn.sm.yellow { box-shadow: 0 3px 0 var(--pika-black); }
+
+    .btn:disabled {
+      background: #E7E5E4;
+      color: #A8A29E;
+      border-color: #D6D3D1;
+      box-shadow: 0 3px 0 #D6D3D1;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .current-badge {
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pika-yellow);
+      border: 2.5px solid var(--pika-black);
+      border-radius: 18px;
+      padding: 5px 14px;
+      box-shadow: 0 4px 0 var(--pika-black);
+    }
+
+    .current-badge .badge-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+      background: #FFFDF5;
+      border-radius: 10px;
+      padding: 2px 5px;
+      border: 1.5px solid var(--pika-black);
+    }
+
+    .current-badge .badge-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .current-badge .badge-cat {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pika-black-soft);
+    }
+
+    .current-badge .badge-label {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--pika-black);
+    }
+
+    /* Section Cards */
+    .sec {
+      background: var(--card);
+      border: 2.5px solid var(--pika-black);
+      border-radius: 24px;
+      padding: 14px 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 0 #EAB308;
+      transition: opacity 0.3s, filter 0.3s;
+    }
+
+    .sec.locked {
+      opacity: 0.45;
+      filter: grayscale(0.55);
+      pointer-events: none;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .sec-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--pika-black);
+      color: var(--pika-yellow);
+      border: 2px solid var(--pika-black);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 900;
+      flex: none;
+    }
+
+    .sec-num.n2 {
+      background: var(--pika-yellow);
+      color: var(--pika-black);
+    }
+    .sec-num.n3 {
+      background: var(--pika-black);
+      color: var(--pika-yellow);
+    }
+
+    .sec-status {
+      font-size: 18px;
+    }
+
+    /* Demo Area */
+    .demo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .demo-box {
+      position: relative;
+      height: 204px;
+      background: #FFFDF5;
+      border-radius: 14px;
+      outline: 3.5px solid var(--pika-black);
+      overflow: hidden;
+      flex: none;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--pika-yellow), 0 8px 18px rgba(24, 24, 27, 0.12);
+    }
+
+    .demo-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .demo-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .demo-info {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .demo-info b {
+      font-size: 24px;
+      color: var(--pika-black);
+      background: var(--pika-yellow);
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 2px solid var(--pika-black);
+    }
+
+    .demo-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .copybook-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pika-black);
+      background: #FEF9C3;
+      border: 1.5px solid #EAB308;
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-line {
+      width: 16px;
+      height: 0;
+      display: inline-block;
+    }
+
+    /* Ink Color Picker */
+    .ink-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .ink-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px rgba(24, 24, 27, 0.28);
+      transition: transform 0.15s;
+    }
+
+    .ink-dot.on {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2.5px var(--pika-black), 0 0 0 5px var(--pika-yellow);
+    }
+
+    /* Practice Rows (English Copybook Boxes) */
+    .practice-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .practice-row.wide-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 720px) {
+      .practice-row.wide-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .practice-row {
+        grid-template-columns: 1fr;
+      }
+      .tabs {
+        gap: 7px;
+      }
+      .tab {
+        font-size: 14px;
+        padding: 10px 6px;
+      }
+    }
+
+    .cell {
+      width: 100%;
+      max-width: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .practice-row.wide-3 .cell {
+      max-width: 320px;
+    }
+
+    .copybook-box {
+      position: relative;
+      width: 100%;
+      background: #FFFDF5;
+      border-radius: 14px;
+      outline: 3px solid #D4B95E;
+      overflow: hidden;
+      touch-action: none;
+      transition: outline-color 0.25s, box-shadow 0.25s, opacity 0.25s;
+    }
+
+    .copybook-box.wait {
+      opacity: 0.62;
+    }
+
+    .copybook-box.active {
+      outline: 4px solid var(--pika-black);
+      box-shadow: 0 0 0 7px rgba(255, 212, 0, 0.52);
+      animation: pulseRing 1.5s infinite;
+    }
+
+    .copybook-box.ok {
+      outline: 4px solid var(--green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+      opacity: 1;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(255, 212, 0, 0.62); }
+      50% { box-shadow: 0 0 0 11px rgba(255, 212, 0, 0.16); }
+    }
+
+    .copybook-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .box-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 4;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pika-yellow);
+      background: var(--pika-black);
+      pointer-events: none;
+    }
+
+    .box-pill.done {
+      background: var(--pika-yellow);
+      color: var(--pika-black);
+      border: 1.5px solid var(--pika-black);
+    }
+
+    .peek-btn {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 4;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pika-yellow);
+      background: var(--pika-black);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .peek-btn:hover { background: #000000; }
+    .peek-btn.peeking {
+      background: var(--pika-yellow);
+      color: var(--pika-black);
+      border: 1.5px solid var(--pika-black);
+    }
+
+    .star-stamp {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      z-index: 4;
+      font-size: 24px;
+      animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    @keyframes starPop {
+      0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+      70% { transform: scale(1.3) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .cell-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cell-actions.blank-actions {
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .blank-actions .done-btn {
+      width: 100%;
+      min-height: 48px;
+      font-size: 18px;
+      padding: 10px 14px;
+      border-radius: 15px;
+    }
+
+    .blank-actions .clear-btn {
+      width: 100%;
+      min-height: 42px;
+      font-size: 15px;
+      padding: 8px 12px;
+      border-radius: 14px;
+    }
+
+    .cell-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .done-btn {
+      flex: 1;
+    }
+
+    /* ==================== TOAST ==================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 32%;
+      transform: translate(-50%, -50%) scale(0);
+      background: var(--pika-black);
+      color: var(--pika-yellow);
+      border: 3px solid var(--pika-yellow);
+      border-radius: 26px;
+      padding: 18px 28px;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      z-index: 90;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ==================== PIKACHU CELEBRATION ==================== */
+    .celebrate {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(254, 249, 195, 0.98) 0%, rgba(254, 240, 138, 0.96) 100%);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .celebrate.show {
+      display: flex;
+    }
+
+    .speech-bubble {
+      background: #FFFFFF;
+      border: 3px solid var(--pika-black);
+      border-radius: 24px;
+      padding: 12px 22px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pika-black);
+      position: relative;
+      margin-bottom: 16px;
+      box-shadow: 0 5px 0 var(--pika-black);
+      max-width: 440px;
+    }
+
+    .speech-bubble small {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -12px;
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border-right: 3px solid var(--pika-black);
+      border-bottom: 3px solid var(--pika-black);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .pikachu-stage {
+      width: min(230px, 58vw);
+      animation: pikaBob 2.0s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(24, 24, 27, 0.16));
+    }
+
+    @keyframes pikaBob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .pika-wave {
+      transform-origin: 86px 186px;
+      animation: pikaWave 0.78s ease-in-out infinite;
+    }
+
+    @keyframes pikaWave {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-16deg); }
+      70% { transform: rotate(12deg); }
+    }
+
+    .pika-tail {
+      transform-origin: 164px 206px;
+      animation: pikaTail 1.1s ease-in-out infinite;
+    }
+
+    @keyframes pikaTail {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    .celeb-word-box {
+      background: #FFFDF5;
+      border: 3px solid var(--pika-black);
+      border-radius: 18px;
+      padding: 4px 16px;
+      margin: 4px 0 6px;
+      box-shadow: 0 4px 0 var(--pika-yellow-dark);
+    }
+
+    .celeb-word-box svg {
+      height: 76px;
+      width: auto;
+      display: block;
+    }
+
+    .celeb-stars {
+      font-size: 28px;
+      letter-spacing: 4px;
+      margin-bottom: 14px;
+    }
+
+    .celeb-acts {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 16px;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(110vh) rotate(680deg); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <div id="home" class="wrap">
+    <header class="hero">
+      <div class="hero-mascot" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56">
+          <defs>
+            <clipPath id="heroEarL">
+              <path d="M21 26 C15 18 11 10 9 5 C16 8 24 14 27 23 Z" />
+            </clipPath>
+            <clipPath id="heroEarR">
+              <path d="M43 26 C49 18 54 11 58 7 C50 9 42 15 38 23 Z" />
+            </clipPath>
+          </defs>
+          <!-- Left Ear -->
+          <path d="M21 26 C15 18 11 10 9 5 C16 8 24 14 27 23 Z" fill="#FFD400" />
+          <polygon points="4,2 21,2 17,12.5 7,13.5" fill="#18181B" clip-path="url(#heroEarL)" />
+          <path d="M21 26 C15 18 11 10 9 5 C16 8 24 14 27 23 Z" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Right Ear -->
+          <path d="M43 26 C49 18 54 11 58 7 C50 9 42 15 38 23 Z" fill="#FFD400" />
+          <polygon points="46,3 62,3 61,15 48,13.5" fill="#18181B" clip-path="url(#heroEarR)" />
+          <path d="M43 26 C49 18 54 11 58 7 C50 9 42 15 38 23 Z" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Head -->
+          <path d="M13 38 C13 24 21 20 32 20 C43 20 51 24 51 38 C52 49 44 56 32 56 C20 56 12 49 13 38 Z" fill="#FFD400" stroke="#18181B" stroke-width="2.3" />
+          <!-- Eyes -->
+          <circle cx="23.5" cy="36.5" r="4.1" fill="#18181B" />
+          <circle cx="24.8" cy="35" r="1.5" fill="#FFFFFF" />
+          <circle cx="40.5" cy="36.5" r="4.1" fill="#18181B" />
+          <circle cx="39.2" cy="35" r="1.5" fill="#FFFFFF" />
+          <!-- Red Cheeks -->
+          <circle cx="17.2" cy="43.5" r="4.5" fill="#EF4444" />
+          <circle cx="46.8" cy="43.5" r="4.5" fill="#EF4444" />
+          <!-- Nose & Smile -->
+          <path d="M30.5 40.2 Q32 39.7 33.5 40.2 L32 42.1 Z" fill="#18181B" />
+          <path d="M28.6 44.6 Q32 50.2 35.4 44.6 Z" fill="#EF4444" stroke="#18181B" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M25.5 43.8 Q28.8 46.8 32 43.6 Q35.2 46.8 38.5 43.8" fill="none" stroke="#18181B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="hero-title">
+        <h1>比卡超英文數字習字屋 ✏️</h1>
+        <p>揀一個英文字母或數字，跟住筆順喺四線格一齊寫！</p>
+      </div>
+      <div class="hero-controls">
+        <div class="pill-stat" id="homeStats">⭐ 0 / 153</div>
+        <button class="hero-btn" id="homeAccentBtn" type="button">🗣️ 英式英語 (UK)</button>
+        <button class="hero-btn" id="homeSoundBtn" type="button">🔊 音效開</button>
+      </div>
+    </header>
+
+    <div class="tabs" id="themeTabs"></div>
+    <div id="rangeBarWrap"></div>
+    <div id="wordGridWrap"></div>
+
+    <footer class="home-footer">
+      <span>支援 iPad / 平板觸控筆、手指與滑鼠 · 100% 純離線可用 · 英文四線三格（Copybook）</span>
+      <button class="link-btn" id="previewCelebBtn" type="button">🎉 家長試看：預覽比卡超嘉許</button>
+    </footer>
+  </div>
+
+  <!-- ==================== PRACTICE VIEW ==================== -->
+  <div id="practice" class="wrap hidden">
+    <div class="topbar">
+      <button class="btn" id="backBtn" type="button">⬅ 返回</button>
+      <div class="current-badge" id="currentBadge"></div>
+      <button class="btn yellow sm hidden" id="caseToggleBtn" type="button">切換細楷</button>
+      <button class="btn" id="speakBtn" type="button" title="讀出來">🗣️ 讀音</button>
+      <button class="btn" id="practiceSoundBtn" type="button" title="音效開關">🔊</button>
+    </div>
+
+    <!-- STEP 1: Copybook Stroke-Order Animation -->
+    <section class="sec" id="sec0">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">1</span>看筆順動畫</h2>
+        <span class="sec-status" id="sec0Status"></span>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-box" id="demoBox" title="點擊再播一次">
+          <canvas id="demoCanvas"></canvas>
+        </div>
+        <div class="demo-side">
+          <div class="demo-info"><span id="demoUnitLabel">呢個字母</span>有 <b id="strokeCount">0</b> 筆</div>
+          <div class="demo-btns">
+            <button class="btn pika sm" id="replayBtn" type="button">▶ 再看一次</button>
+            <button class="btn sm" id="speedBtn" type="button">🐢 慢速</button>
+          </div>
+          <div class="copybook-legend">
+            <span class="legend-item"><span class="legend-line" style="border-top:2px solid #EAB308"></span>頂線/底線</span>
+            <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #A16207"></span>中線</span>
+            <span class="legend-item"><span class="legend-line" style="border-top:2.5px solid #EF4444"></span>基線（紅線）</span>
+          </div>
+          <div style="font-size:13px; color:var(--muted); max-width:270px; line-height:1.45;">
+            睇完筆順示範就會自動解鎖下面嘅「點點連線」練習！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Row 1 - Guided Dot-to-Dot Tracing (3 Copybook Boxes) -->
+    <section class="sec locked" id="sec1">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num n2">2</span>第一行：四線格點點連線</h2>
+        <div class="ink-picker" id="inkPicker">
+          <span>筆色：</span>
+          <button type="button" class="ink-dot on" data-color="#18181B" style="background:#18181B" aria-label="比卡黑"></button>
+          <button type="button" class="ink-dot" data-color="#CA8A04" style="background:#CA8A04" aria-label="閃電金"></button>
+          <button type="button" class="ink-dot" data-color="#EF4444" style="background:#EF4444" aria-label="蘋果紅"></button>
+          <button type="button" class="ink-dot" data-color="#16A34A" style="background:#16A34A" aria-label="草地綠"></button>
+          <button type="button" class="ink-dot" data-color="#9333EA" style="background:#9333EA" aria-label="葡萄紫"></button>
+        </div>
+      </div>
+      <div class="practice-row" id="rowTrace"></div>
+    </section>
+
+    <!-- STEP 3: Row 2 - Freehand Blank Copybook Practice (3 Boxes) -->
+    <section class="sec locked" id="sec2">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num n3">3</span>第二行：四線格自己寫</h2>
+        <span class="sec-status" id="sec2Status"></span>
+      </div>
+      <div class="practice-row" id="rowBlank"></div>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ==================== PIKACHU CELEBRATION ==================== -->
+  <div class="celebrate" id="celebrate">
+    <div class="speech-bubble">
+      <span id="celebPraise">你好叻呀！你寫好咗「A」喇！</span>
+      <small>比卡超送你一粒閃亮亮嘅閃電星星！⚡</small>
+    </div>
+
+    <div class="pikachu-stage">
+      <svg viewBox="0 0 260 270" width="100%" height="100%" role="img" aria-label="比卡超嘉許">
+        <defs>
+          <clipPath id="celebEarL">
+            <path d="M96 86 C78 64 56 38 44 16 C64 24 90 42 108 72 Z" />
+          </clipPath>
+          <clipPath id="celebEarR">
+            <path d="M164 86 C184 68 208 48 228 36 C206 38 178 50 154 72 Z" />
+          </clipPath>
+        </defs>
+        <!-- Electric Sparkles & Lightning Accents -->
+        <g>
+          <path d="M26 52 L17 70 L25 70 L20 86 L37 64 L28 64 L34 52 Z" fill="#FFD400" stroke="#18181B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M234 42 L226 57 L233 57 L229 70 L244 52 L236 52 L241 42 Z" fill="#FFD400" stroke="#18181B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M36 122 L39 129 L46 132 L39 135 L36 142 L33 135 L26 132 L33 129 Z" fill="#18181B" />
+          <path d="M228 96 L230 101 L235 103 L230 105 L228 110 L226 105 L221 103 L226 101 Z" fill="#18181B" />
+        </g>
+        <!-- Lightning-Bolt Tail -->
+        <g class="pika-tail">
+          <path d="M162 204 L182 192 L176 177 L204 162 L196 144 L238 118 L244 150 L212 168 L218 182 L188 197 L192 208 L166 218 Z"
+            fill="#FFD400" stroke="#18181B" stroke-width="3" stroke-linejoin="round" />
+          <path d="M162 204 L182 192 L188 197 L192 208 L166 218 Z"
+            fill="#92400E" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round" />
+        </g>
+        <!-- Feet -->
+        <g>
+          <ellipse cx="102" cy="246" rx="22" ry="11" fill="#FFD400" stroke="#18181B" stroke-width="3" />
+          <path d="M92 246 L88 252 M100 247 L98 254" stroke="#18181B" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="158" cy="246" rx="22" ry="11" fill="#FFD400" stroke="#18181B" stroke-width="3" />
+          <path d="M168 246 L172 252 M160 247 L162 254" stroke="#18181B" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <!-- Body -->
+        <path d="M86 156 C76 184 74 218 90 238 C100 247 160 247 170 238 C186 218 184 184 174 156 Z"
+          fill="#FFD400" stroke="#18181B" stroke-width="3" stroke-linejoin="round" />
+        <ellipse cx="130" cy="204" rx="28" ry="24" fill="#FEF08A" opacity="0.6" />
+        <!-- Waving Left Arm -->
+        <g class="pika-wave">
+          <path d="M88 176 C70 172 52 158 46 142 C43 134 52 128 59 134 C68 143 80 156 94 164 Z"
+            fill="#FFD400" stroke="#18181B" stroke-width="3" stroke-linejoin="round" />
+          <path d="M49 136 L54 140 M53 132 L58 136" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+        <!-- Right Arm Holding Electric Star -->
+        <g>
+          <path d="M172 176 C188 172 204 162 212 148 C216 140 208 133 200 139 C190 147 178 158 166 164 Z"
+            fill="#FFD400" stroke="#18181B" stroke-width="3" stroke-linejoin="round" />
+          <g transform="translate(212, 120) rotate(-8)">
+            <path d="M0 -21 L6 -7 L21 -6 L9 4 L13 19 L0 10 L-13 19 L-9 4 L-21 -6 L-6 -7 Z"
+              fill="#FFE44D" stroke="#18181B" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M0 -11 L3 -3 L10 -3 L4 2 L6 9 L0 5 L-6 9 L-4 2 L-10 -3 L-3 -3 Z"
+              fill="#FFFDF0" opacity="0.75" />
+          </g>
+        </g>
+        <!-- Long Pointed Black-Tipped Ears -->
+        <g>
+          <!-- Left Ear -->
+          <path d="M96 86 C78 64 56 38 44 16 C64 24 90 42 108 72 Z" fill="#FFD400" />
+          <polygon points="36,8 84,8 74,45 40,48" fill="#18181B" clip-path="url(#celebEarL)" />
+          <path d="M96 86 C78 64 56 38 44 16 C64 24 90 42 108 72 Z" fill="none" stroke="#18181B" stroke-width="3" stroke-linejoin="round" />
+          <!-- Right Ear -->
+          <path d="M164 86 C184 68 208 48 228 36 C206 38 178 50 154 72 Z" fill="#FFD400" />
+          <polygon points="186,26 236,26 234,62 192,58" fill="#18181B" clip-path="url(#celebEarR)" />
+          <path d="M164 86 C184 68 208 48 228 36 C206 38 178 50 154 72 Z" fill="none" stroke="#18181B" stroke-width="3" stroke-linejoin="round" />
+        </g>
+        <!-- Head -->
+        <path d="M74 116 C74 78 96 64 130 64 C164 64 186 78 186 116 C188 145 168 166 130 166 C92 166 72 145 74 116 Z"
+          fill="#FFD400" stroke="#18181B" stroke-width="3" />
+        <ellipse cx="116" cy="76" rx="18" ry="6" fill="#FEF08A" opacity="0.65" transform="rotate(-10 116 76)" />
+        <!-- Glossy Sparkling Eyes -->
+        <ellipse cx="105" cy="111" rx="10.5" ry="12" fill="#18181B" />
+        <circle cx="108.5" cy="106.5" r="4.2" fill="#FFFFFF" />
+        <circle cx="101.5" cy="115.5" r="1.8" fill="#FFFFFF" />
+        <ellipse cx="155" cy="111" rx="10.5" ry="12" fill="#18181B" />
+        <circle cx="151.5" cy="106.5" r="4.2" fill="#FFFFFF" />
+        <circle cx="158.5" cy="115.5" r="1.8" fill="#FFFFFF" />
+        <!-- Bright Red Cheeks -->
+        <circle cx="88" cy="133" r="13" fill="#EF4444" stroke="#18181B" stroke-width="2" />
+        <ellipse cx="84" cy="129" rx="3.5" ry="2" fill="#FCA5A5" opacity="0.85" />
+        <circle cx="172" cy="133" r="13" fill="#EF4444" stroke="#18181B" stroke-width="2" />
+        <ellipse cx="168" cy="129" rx="3.5" ry="2" fill="#FCA5A5" opacity="0.85" />
+        <!-- Nose & Joyful Open Smile -->
+        <path d="M126 122 Q130 120.5 134 122 L130 126.5 Z" fill="#18181B" />
+        <path d="M116 135 Q130 140 144 135 Q141 155 130 155 Q119 155 116 135 Z"
+          fill="#DC2626" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M121 148 Q130 141 139 148 Q130 155 121 148 Z" fill="#FB7185" />
+        <path d="M111 133 Q120.5 141 130 132.5 Q139.5 141 149 133"
+          fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="celeb-word-box" id="celebWordBox"></div>
+    <div class="celeb-stars">⭐⭐⭐⭐⭐⭐</div>
+
+    <div class="celeb-acts">
+      <button class="btn" id="againBtn" type="button">🔁 再寫一次</button>
+      <button class="btn green" id="nextBtn" type="button">下一個 ➡</button>
+      <button class="btn pika" id="homeBtn" type="button">🏠 主頁</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ENGLISH 4-LINE COPYBOOK GEOMETRY & KINDERGARTEN PRINT GLYPH ENGINE
+    // =========================================================================
+    // Standard 4-line English Copybook (四線三格) vertical coordinates (0..100):
+    //   Line 1 (Top / Ascender):  y = 14
+    //   Line 2 (Mid / x-height):  y = 38  (dashed)
+    //   Line 3 (Baseline):        y = 62  (red solid)
+    //   Line 4 (Bottom/Descender):y = 86
+    // Band height = 24 each. Stroke visual width = 4.4 (half = 2.2).
+    // Centerlines are inset by 2.2 so stroke edges kiss each copybook line cleanly!
+    const LINE_TOP = 14;
+    const LINE_MID = 38;
+    const LINE_BASE = 62;
+    const LINE_BOT = 86;
+    const STROKE_LOGICAL_W = 4.4;
+
+    const T = 16.2;  // Top ink centerline (outer edge = 14.0)
+    const M = 40.2;  // Mid ink centerline (outer edge = 38.0)
+    const B = 59.8;  // Base ink centerline (outer edge = 62.0)
+    const D = 83.8;  // Descender ink centerline (outer edge = 86.0)
+    const MC = 38.0; // Uppercase & number vertical midpoint (exact LINE_MID)
+    const MX = 50.0; // Lowercase x-height vertical midpoint
+
+    // Parametric polyline builders for textbook-smooth school-print strokes
+    function ln(x1, y1, x2, y2) {
+      return [[x1, y1], [x2, y2]];
+    }
+
+    function poly(...pts) {
+      return pts;
+    }
+
+    function quad(x0, y0, cx, cy, x1, y1, steps = 18) {
+      const out = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const u = 1 - t;
+        out.push([
+          u * u * x0 + 2 * u * t * cx + t * t * x1,
+          u * u * y0 + 2 * u * t * cy + t * t * y1
+        ]);
+      }
+      return out;
+    }
+
+    function cubic(x0, y0, c1x, c1y, c2x, c2y, x1, y1, steps = 22) {
+      const out = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const u = 1 - t;
+        out.push([
+          u * u * u * x0 + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * x1,
+          u * u * u * y0 + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * y1
+        ]);
+      }
+      return out;
+    }
+
+    // Elliptical arc in screen coords (0°=right, 90°=down, -90°=up, 180°=left)
+    // Decreasing angle = counter-clockwise; increasing angle = clockwise
+    function arc(cx, cy, rx, ry, a0Deg, a1Deg, steps = 28) {
+      const out = [];
+      const a0 = (a0Deg * Math.PI) / 180;
+      const a1 = (a1Deg * Math.PI) / 180;
+      for (let i = 0; i <= steps; i++) {
+        const a = a0 + ((a1 - a0) * i) / steps;
+        out.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]);
+      }
+      return out;
+    }
+
+    function join(...segs) {
+      const out = [];
+      segs.forEach((seg) => {
+        seg.forEach((pt) => {
+          const prev = out[out.length - 1];
+          if (!prev || Math.hypot(prev[0] - pt[0], prev[1] - pt[1]) > 0.05) {
+            out.push(pt);
+          }
+        });
+      });
+      return out;
+    }
+
+    function SPath(pts) {
+      return { pts, isDot: false };
+    }
+
+    function SDot(x, y) {
+      return { pts: [[x, y]], isDot: true };
+    }
+
+    // Textbook Kindergarten / Zaner-Bloser School Print Glyphs (A-Z, a-z, 0-9)
+    // Every stroke follows standard top-to-bottom, left-to-right primary handwriting order.
+    const GLYPH_DATA = {
+      // -------------------- UPPERCASE A - Z (Band 1 + Band 2: T..B) --------------------
+      A: {
+        w: 38,
+        strokes: [
+          SPath(ln(19, T, 2, B)),
+          SPath(ln(19, T, 36, B)),
+          SPath(ln(8.5, 44, 29.5, 44))
+        ]
+      },
+      B: {
+        w: 32,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(join(ln(3, T, 16, T), arc(16, 27.1, 12, 10.9, -90, 90, 22), ln(16, MC, 3, MC))),
+          SPath(join(ln(3, MC, 17, MC), arc(17, 48.9, 13, 10.9, -90, 90, 22), ln(17, B, 3, B)))
+        ]
+      },
+      C: {
+        w: 34,
+        strokes: [
+          SPath(arc(19, MC, 17, 21.8, -38, -322, 34))
+        ]
+      },
+      D: {
+        w: 34,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(join(ln(3, T, 13, T), arc(13, MC, 19, 21.8, -90, 90, 30), ln(13, B, 3, B)))
+        ]
+      },
+      E: {
+        w: 28,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(3, T, 26, T)),
+          SPath(ln(3, MC, 23, MC)),
+          SPath(ln(3, B, 26, B))
+        ]
+      },
+      F: {
+        w: 27,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(3, T, 25, T)),
+          SPath(ln(3, MC, 22, MC))
+        ]
+      },
+      G: {
+        w: 36,
+        strokes: [
+          SPath(arc(19, MC, 17, 21.8, -38, -358, 36)),
+          SPath(ln(19, 39.5, 35.8, 39.5))
+        ]
+      },
+      H: {
+        w: 32,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(29, T, 29, B)),
+          SPath(ln(3, MC, 29, MC))
+        ]
+      },
+      I: {
+        w: 22,
+        strokes: [
+          SPath(ln(11, T, 11, B)),
+          SPath(ln(2, T, 20, T)),
+          SPath(ln(2, B, 20, B))
+        ]
+      },
+      J: {
+        w: 28,
+        strokes: [
+          SPath(join(ln(21, T, 21, 47), arc(11.5, 47, 9.5, 12.8, 0, 165, 22))),
+          SPath(ln(11, T, 27, T))
+        ]
+      },
+      K: {
+        w: 31,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(28, T, 4, MC)),
+          SPath(ln(10, 34, 29, B))
+        ]
+      },
+      L: {
+        w: 27,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(3, B, 25, B))
+        ]
+      },
+      M: {
+        w: 44,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(3, T, 22, 48)),
+          SPath(ln(41, T, 22, 48)),
+          SPath(ln(41, T, 41, B))
+        ]
+      },
+      N: {
+        w: 34,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(3, T, 31, B)),
+          SPath(ln(31, T, 31, B))
+        ]
+      },
+      O: {
+        w: 38,
+        strokes: [
+          SPath(arc(19, MC, 17, 21.8, -90, -450, 40))
+        ]
+      },
+      P: {
+        w: 31,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(join(ln(3, T, 16, T), arc(16, 27.6, 12.5, 11.4, -90, 90, 24), ln(16, 39, 3, 39)))
+        ]
+      },
+      Q: {
+        w: 38,
+        strokes: [
+          SPath(arc(19, MC, 17, 21.8, -90, -450, 40)),
+          SPath(ln(23, 47, 36, 61.5))
+        ]
+      },
+      R: {
+        w: 32,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(join(ln(3, T, 16, T), arc(16, 27.2, 12.5, 11.0, -90, 90, 24), ln(16, 38.2, 3, 38.2))),
+          SPath(ln(15, 38.5, 29, B))
+        ]
+      },
+      S: {
+        w: 32,
+        strokes: [
+          SPath(join(
+            arc(16, 27.1, 13.0, 10.9, -24, -270, 24),
+            arc(16, 48.9, 14.0, 10.9, -90, 158, 24)
+          ))
+        ]
+      },
+      T: {
+        w: 34,
+        strokes: [
+          SPath(ln(17, T, 17, B)),
+          SPath(ln(2, T, 32, T))
+        ]
+      },
+      U: {
+        w: 34,
+        strokes: [
+          SPath(join(ln(3, T, 3, 45), arc(17, 45, 14, 14.8, 180, 0, 24), ln(31, 45, 31, T)))
+        ]
+      },
+      V: {
+        w: 36,
+        strokes: [
+          SPath(poly([2, T], [18, B], [34, T]))
+        ]
+      },
+      W: {
+        w: 48,
+        strokes: [
+          SPath(poly([2, T], [13, B], [24, 24])),
+          SPath(poly([24, 24], [35, B], [46, T]))
+        ]
+      },
+      X: {
+        w: 34,
+        strokes: [
+          SPath(ln(3, T, 31, B)),
+          SPath(ln(31, T, 3, B))
+        ]
+      },
+      Y: {
+        w: 34,
+        strokes: [
+          SPath(ln(3, T, 17, MC)),
+          SPath(ln(31, T, 17, MC)),
+          SPath(ln(17, MC, 17, B))
+        ]
+      },
+      Z: {
+        w: 32,
+        strokes: [
+          SPath(poly([3, T], [29, T], [3, B], [29, B]))
+        ]
+      },
+
+      // -------------------- LOWERCASE a - z (x-height M..B, asc T, desc D) --------------------
+      a: {
+        w: 25,
+        strokes: [
+          SPath(arc(12, MX, 10.0, 9.8, -28, -388, 32)),
+          SPath(ln(22, M, 22, B))
+        ]
+      },
+      b: {
+        w: 25,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(arc(13, MX, 10.0, 9.8, -155, 155, 28))
+        ]
+      },
+      c: {
+        w: 22,
+        strokes: [
+          SPath(arc(12.5, MX, 10.2, 9.8, -38, -322, 28))
+        ]
+      },
+      d: {
+        w: 25,
+        strokes: [
+          SPath(arc(12, MX, 10.0, 9.8, -28, -388, 32)),
+          SPath(ln(22, T, 22, B))
+        ]
+      },
+      e: {
+        w: 23,
+        strokes: [
+          SPath(join(
+            ln(2.5, MX, 21.5, MX),
+            arc(12, MX, 9.8, 9.8, 0, -322, 32)
+          ))
+        ]
+      },
+      f: {
+        w: 20,
+        strokes: [
+          SPath(join(arc(13.5, 24.5, 7.0, 8.3, -30, -180, 18), ln(6.5, 24.5, 6.5, B))),
+          SPath(ln(1.5, M, 17.5, M))
+        ]
+      },
+      g: {
+        w: 25,
+        strokes: [
+          SPath(arc(12, MX, 10.0, 9.8, -28, -388, 32)),
+          SPath(join(ln(22, M, 22, 74), arc(12, 74, 10.0, 9.8, 0, 155, 22)))
+        ]
+      },
+      h: {
+        w: 25,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(join(arc(12.5, 49.5, 9.5, 9.3, -175, 0, 20), ln(22, 49.5, 22, B)))
+        ]
+      },
+      i: {
+        w: 10,
+        strokes: [
+          SPath(ln(5, M, 5, B)),
+          SDot(5, 27.5)
+        ]
+      },
+      j: {
+        w: 18,
+        strokes: [
+          SPath(join(ln(14, M, 14, 74.5), arc(6.5, 74.5, 7.5, 9.3, 0, 155, 20))),
+          SDot(14, 27.5)
+        ]
+      },
+      k: {
+        w: 23,
+        strokes: [
+          SPath(ln(3, T, 3, B)),
+          SPath(ln(20, M, 4, 51)),
+          SPath(ln(9.5, 48, 21, B))
+        ]
+      },
+      l: {
+        w: 10,
+        strokes: [
+          SPath(ln(5, T, 5, B))
+        ]
+      },
+      m: {
+        w: 38,
+        strokes: [
+          SPath(ln(3, M, 3, B)),
+          SPath(join(arc(11, 49.0, 8.0, 8.8, -175, 0, 18), ln(19, 49.0, 19, B))),
+          SPath(join(arc(27, 49.0, 8.0, 8.8, -175, 0, 18), ln(35, 49.0, 35, B)))
+        ]
+      },
+      n: {
+        w: 25,
+        strokes: [
+          SPath(ln(3, M, 3, B)),
+          SPath(join(arc(12.5, 49.5, 9.5, 9.3, -175, 0, 20), ln(22, 49.5, 22, B)))
+        ]
+      },
+      o: {
+        w: 24,
+        strokes: [
+          SPath(arc(12, MX, 10.2, 9.8, -90, -450, 34))
+        ]
+      },
+      p: {
+        w: 25,
+        strokes: [
+          SPath(ln(3, M, 3, D)),
+          SPath(arc(13, MX, 10.0, 9.8, -155, 155, 28))
+        ]
+      },
+      q: {
+        w: 28,
+        strokes: [
+          SPath(arc(12, MX, 10.0, 9.8, -28, -388, 32)),
+          SPath(poly([22, M], [22, D], [26.5, 79]))
+        ]
+      },
+      r: {
+        w: 19,
+        strokes: [
+          SPath(ln(3, M, 3, B)),
+          SPath(arc(11.5, 49.5, 8.5, 9.3, -175, -52, 16))
+        ]
+      },
+      s: {
+        w: 21,
+        strokes: [
+          SPath(join(
+            arc(10.5, 45.1, 7.8, 4.9, -22, -270, 20),
+            arc(10.5, 54.9, 8.6, 4.9, -90, 158, 20)
+          ))
+        ]
+      },
+      t: {
+        w: 18,
+        strokes: [
+          SPath(ln(9, 23, 9, B)),
+          SPath(ln(2, M, 16, M))
+        ]
+      },
+      u: {
+        w: 25,
+        strokes: [
+          SPath(join(ln(3, M, 3, 50.5), arc(12.5, 50.5, 9.5, 9.3, 180, 0, 20), ln(22, 50.5, 22, M))),
+          SPath(ln(22, M, 22, B))
+        ]
+      },
+      v: {
+        w: 24,
+        strokes: [
+          SPath(poly([2, M], [12, B], [22, M]))
+        ]
+      },
+      w: {
+        w: 36,
+        strokes: [
+          SPath(poly([2, M], [10, B], [18, M])),
+          SPath(poly([18, M], [26, B], [34, M]))
+        ]
+      },
+      x: {
+        w: 22,
+        strokes: [
+          SPath(ln(2, M, 20, B)),
+          SPath(ln(20, M, 2, B))
+        ]
+      },
+      y: {
+        w: 24,
+        strokes: [
+          SPath(ln(3, M, 12.5, B)),
+          SPath(ln(22, M, 4, D))
+        ]
+      },
+      z: {
+        w: 22,
+        strokes: [
+          SPath(poly([2, M], [20, M], [2, B], [20, B]))
+        ]
+      },
+
+      // -------------------- NUMBERS 0 - 9 (Band 1 + Band 2: T..B) --------------------
+      '0': {
+        w: 30,
+        strokes: [
+          SPath(arc(15, MC, 12.8, 21.8, -90, -450, 38))
+        ]
+      },
+      '1': {
+        w: 18,
+        strokes: [
+          SPath(ln(9, T, 9, B))
+        ]
+      },
+      '2': {
+        w: 30,
+        strokes: [
+          SPath(join(
+            arc(15, 27.6, 12.5, 11.4, -158, 30, 24),
+            quad(25.8, 33.3, 15, 45, 2.5, B, 16),
+            ln(2.5, B, 27.5, B)
+          ))
+        ]
+      },
+      '3': {
+        w: 30,
+        strokes: [
+          SPath(join(
+            arc(14, 27.1, 12.0, 10.9, -152, 90, 24),
+            arc(14, 48.9, 13.5, 10.9, -90, 155, 24)
+          ))
+        ]
+      },
+      '4': {
+        w: 32,
+        strokes: [
+          SPath(poly([21, T], [2.5, 46], [29.5, 46])),
+          SPath(ln(21, T, 21, B))
+        ]
+      },
+      '5': {
+        w: 30,
+        strokes: [
+          SPath(join(
+            ln(5, T, 4, 36),
+            cubic(4, 36, 10, 31, 27.5, 33, 27.5, 47.2, 18),
+            arc(14.5, 47.2, 13.0, 12.6, 0, 154, 20)
+          )),
+          SPath(ln(5, T, 26, T))
+        ]
+      },
+      '6': {
+        w: 30,
+        strokes: [
+          SPath(join(
+            cubic(24.5, 20.0, 15, 11.5, 2.5, 21, 2.5, 47.5, 22),
+            arc(15, 47.5, 12.5, 12.3, 180, -180, 34)
+          ))
+        ]
+      },
+      '7': {
+        w: 30,
+        strokes: [
+          SPath(poly([2.5, T], [27.5, T], [10.5, B]))
+        ]
+      },
+      '8': {
+        w: 30,
+        strokes: [
+          SPath(join(
+            arc(15, 27.1, 11.5, 10.9, -90, -270, 20),
+            arc(15, 48.9, 13.2, 10.9, -90, 270, 32),
+            arc(15, 27.1, 11.5, 10.9, 90, -90, 20)
+          ))
+        ]
+      },
+      '9': {
+        w: 30,
+        strokes: [
+          SPath(arc(15, 28.5, 12.0, 12.3, -28, -388, 32)),
+          SPath(ln(27, 28.5, 27, B))
+        ]
+      }
+    };
+
+    // Compose single letter, single digit, 2-digit (10-99), or 3-digit (100) into copybook coordinates
+    function composeItem(str) {
+      const chars = [...str];
+      const gap = chars.length === 3 ? 5.5 : 7.0;
+      const glyphs = chars.map((ch) => GLYPH_DATA[ch]);
+      const totalW = glyphs.reduce((sum, g) => sum + g.w, 0) + gap * (chars.length - 1);
+      const boxW = chars.length === 1 ? 100 : (chars.length === 2 ? 122 : 142);
+      const boxH = 100;
+      let cursorX = (boxW - totalW) / 2;
+
+      const strokes = [];
+      glyphs.forEach((g) => {
+        g.strokes.forEach((st) => {
+          strokes.push({
+            isDot: st.isDot,
+            pts: st.pts.map(([x, y]) => [x + cursorX, y])
+          });
+        });
+        cursorX += g.w + gap;
+      });
+
+      return { text: str, boxW, boxH, strokes };
+    }
+
+    // =========================================================================
+    // 2. CATEGORIES (UPPERCASE A-Z, LOWERCASE a-z, NUMBERS 0-100)
+    // =========================================================================
+    const UPPER_ITEMS = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+    const LOWER_ITEMS = Array.from({ length: 26 }, (_, i) => String.fromCharCode(97 + i));
+    const NUMBER_ITEMS = Array.from({ length: 101 }, (_, i) => String(i));
+
+    const CATEGORIES = [
+      {
+        id: 'upper',
+        name: '英文大楷',
+        sub: 'A – Z',
+        icon: '🅰️',
+        unitLabel: '呢個大楷字母',
+        items: UPPER_ITEMS
+      },
+      {
+        id: 'lower',
+        name: '英文細楷',
+        sub: 'a – z',
+        icon: '🔡',
+        unitLabel: '呢個細楷字母',
+        items: LOWER_ITEMS
+      },
+      {
+        id: 'num',
+        name: '0–100 數字',
+        sub: '0 – 100',
+        icon: '🔢',
+        unitLabel: '呢個數字',
+        items: NUMBER_ITEMS
+      }
+    ];
+
+    const NUM_RANGES = [
+      { id: 'all', label: '全部 0–100', min: 0, max: 100 },
+      { id: '0-10', label: '0–10', min: 0, max: 10 },
+      { id: '11-20', label: '11–20', min: 11, max: 20 },
+      { id: '21-40', label: '21–40', min: 21, max: 40 },
+      { id: '41-60', label: '41–60', min: 41, max: 60 },
+      { id: '61-80', label: '61–80', min: 61, max: 80 },
+      { id: '81-100', label: '81–100', min: 81, max: 100 }
+    ];
+
+    const NUM_SECTIONS = [
+      { title: '🌟 基礎數字 0–10', min: 0, max: 10 },
+      { title: '✨ 進階數字 11–20', min: 11, max: 20 },
+      { title: '🔢 數字 21–40', min: 21, max: 40 },
+      { title: '🔢 數字 41–60', min: 41, max: 60 },
+      { title: '🔢 數字 61–80', min: 61, max: 80 },
+      { title: '💯 數字 81–100', min: 81, max: 100 }
+    ];
+
+    const PRAISE_LINES = [
+      (w) => `你好叻呀！你寫好咗「${w}」喇！`,
+      (w) => `太棒喇！「${w}」喺四線格寫得好靚呀！`,
+      (w) => `勁呀！比卡超為你嘅「${w}」拍拍手！`,
+      (w) => `超級小書法家！你識寫「${w}」喇！`,
+      (w) => `讚讚讚！「${w}」寫得整齊又靚！`
+    ];
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE
+    // =========================================================================
+    const DONE_KEY = 'pikachu_eng_num_copybook_v1';
+    const doneItems = new Set((() => {
+      try {
+        const raw = localStorage.getItem(DONE_KEY) || localStorage.getItem('doraemon_eng_num_copybook_v1') || '[]';
+        return JSON.parse(raw);
+      } catch (_) { return []; }
+    })());
+    function saveDone() {
+      try { localStorage.setItem(DONE_KEY, JSON.stringify([...doneItems])); } catch (_) {}
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    let curCat = 0;
+    let curNumRange = 'all';
+    let inkColor = '#18181B';
+    let soundEnabled = true;
+    let engAccent = 'en-GB'; // 'en-GB' (UK) or 'en-US' (US)
+    let slowDemo = true;
+
+    const S = {
+      cat: 0,
+      idx: 0,
+      text: '',
+      composed: null,
+      token: 0,
+      demoRaf: null,
+      demoTimer: null,
+      traceBoxes: [],
+      blankBoxes: [],
+      row1Unlocked: false,
+      row2Unlocked: false
+    };
+
+    const BOXES_PER_ROW = 3;
+
+    // =========================================================================
+    // 4. AUDIO & SPEECH
+    // =========================================================================
+    let actx = null;
+    function playTone(freqs, dur = 0.13) {
+      if (!soundEnabled) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume().catch(() => {});
+        freqs.forEach((f, i) => {
+          const o = actx.createOscillator();
+          const g = actx.createGain();
+          o.type = 'triangle';
+          o.frequency.value = f;
+          const t = actx.currentTime + i * dur;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.6);
+          o.connect(g).connect(actx.destination);
+          o.start(t);
+          o.stop(t + dur * 1.8);
+        });
+      } catch (_) {}
+    }
+
+    function playStrokeChime(idx) {
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      playTone([scale[idx % scale.length]], 0.14);
+    }
+
+    function speakText(text, lang) {
+      if (!soundEnabled || !window.speechSynthesis) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const voices = speechSynthesis.getVoices();
+        let v = null;
+        if (lang === 'zh-HK') {
+          v = voices.find((x) => /zh[-_]HK|yue/i.test(x.lang)) || voices.find((x) => /zh[-_]TW/i.test(x.lang));
+        } else if (lang === 'en-GB') {
+          v = voices.find((x) => /en[-_]GB/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+        } else {
+          v = voices.find((x) => /en[-_]US/i.test(x.lang)) || voices.find((x) => /^en/i.test(x.lang));
+        }
+        if (v) u.voice = v;
+        u.lang = v ? v.lang : lang;
+        u.rate = lang.startsWith('en') ? 0.85 : 0.88;
+        u.pitch = 1.08;
+        speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function speakItem(catIdx, text) {
+      const catId = CATEGORIES[catIdx].id;
+      if (catId === 'upper') {
+        speakText(`Big ${text}`, engAccent);
+      } else if (catId === 'lower') {
+        // Use uppercase letter name after "Small" so TTS says the letter name (e.g. "Small A" -> "small ay") instead of "uh"
+        speakText(`Small ${text.toUpperCase()}`, engAccent);
+      } else {
+        speakText(text, engAccent);
+      }
+    }
+
+    if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
+
+    function showToast(html, ms = 1400) {
+      const t = $('toast');
+      t.innerHTML = html;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), ms);
+    }
+
+    // =========================================================================
+    // 5. GEOMETRY & ENGLISH 4-LINE COPYBOOK RENDERING HELPERS
+    // =========================================================================
+    function dist(a, b) {
+      return Math.hypot(a[0] - b[0], a[1] - b[1]);
+    }
+
+    function polylineLength(pts) {
+      let total = 0;
+      for (let i = 1; i < pts.length; i++) total += dist(pts[i - 1], pts[i]);
+      return total;
+    }
+
+    function resamplePolyline(pts, step = 2.5) {
+      if (!pts || pts.length < 2) return pts ? pts.slice() : [];
+      const out = [pts[0]];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i], p1 = pts[i + 1];
+        const seg = dist(p0, p1);
+        const n = Math.max(1, Math.ceil(seg / step));
+        for (let k = 1; k <= n; k++) {
+          const t = k / n;
+          out.push([p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t]);
+        }
+      }
+      return out;
+    }
+
+    function slicePolylineByRatio(pts, ratio) {
+      if (pts.length < 2 || ratio <= 0) return [pts[0]];
+      if (ratio >= 1) return pts.slice();
+      const total = polylineLength(pts);
+      const target = total * ratio;
+      const out = [pts[0]];
+      let acc = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const seg = dist(pts[i - 1], pts[i]);
+        if (acc + seg >= target) {
+          const t = seg > 0 ? (target - acc) / seg : 0;
+          out.push([
+            pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t,
+            pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
+          ]);
+          break;
+        }
+        out.push(pts[i]);
+        acc += seg;
+      }
+      return out;
+    }
+
+    // Setup high-DPI canvas with exact logical boxW x boxH ratio
+    function setupCopybookCanvas(canvas, boxW, boxH) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = Math.max(120, Math.round(rect.width));
+      const cssH = Math.max(100, Math.round(rect.height));
+      if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const scale = cssH / boxH;
+      return { ctx, cssW, cssH, scale };
+    }
+
+    // Draw authentic English 4-line copybook (四線三格) on Canvas
+    function drawCopybookGrid(ctx, cssW, cssH, scale) {
+      // Warm cream paper background
+      ctx.fillStyle = '#FFFDF5';
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      const yTop = LINE_TOP * scale;
+      const yMid = LINE_MID * scale;
+      const yBase = LINE_BASE * scale;
+      const yBot = LINE_BOT * scale;
+
+      // Subtle warm yellow tint in the middle x-height band (中格) so young children immediately see the body zone
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.13)';
+      ctx.fillRect(0, yMid, cssW, yBase - yMid);
+
+      ctx.save();
+      // Line 1: Top / Ascender line (solid warm gold)
+      ctx.strokeStyle = '#EAB308';
+      ctx.lineWidth = Math.max(1.4, scale * 0.7);
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(0, yTop);
+      ctx.lineTo(cssW, yTop);
+      ctx.stroke();
+
+      // Line 2: Midline / Waistline (dashed dark gold)
+      ctx.strokeStyle = '#A16207';
+      ctx.lineWidth = Math.max(1.3, scale * 0.65);
+      ctx.setLineDash([Math.max(5, scale * 3.2), Math.max(4, scale * 2.6)]);
+      ctx.beginPath();
+      ctx.moveTo(0, yMid);
+      ctx.lineTo(cssW, yMid);
+      ctx.stroke();
+
+      // Line 3: Baseline (solid warm coral-red — where letters & numbers stand!)
+      ctx.strokeStyle = '#EF4444';
+      ctx.lineWidth = Math.max(1.8, scale * 0.9);
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(0, yBase);
+      ctx.lineTo(cssW, yBase);
+      ctx.stroke();
+
+      // Line 4: Bottom / Descender line (solid warm gold)
+      ctx.strokeStyle = '#EAB308';
+      ctx.lineWidth = Math.max(1.4, scale * 0.7);
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(0, yBot);
+      ctx.lineTo(cssW, yBot);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw a single logical stroke (line/curve or dot) on Canvas
+    function drawLogicalStroke(ctx, stroke, scale, color, widthMul = 1, portion = 1) {
+      const lw = STROKE_LOGICAL_W * scale * widthMul;
+      ctx.save();
+      if (stroke.isDot) {
+        const [x, y] = stroke.pts[0];
+        const r = lw * 0.62 * Math.max(0.15, portion);
+        ctx.beginPath();
+        ctx.arc(x * scale, y * scale, r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      } else {
+        const pts = portion < 1 ? slicePolylineByRatio(stroke.pts, portion) : stroke.pts;
+        if (pts.length < 2) {
+          const [x, y] = pts[0];
+          ctx.beginPath();
+          ctx.arc(x * scale, y * scale, lw * 0.5, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lw;
+          ctx.moveTo(pts[0][0] * scale, pts[0][1] * scale);
+          for (let i = 1; i < pts.length; i++) {
+            ctx.lineTo(pts[i][0] * scale, pts[i][1] * scale);
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawArrowHead(ctx, fromPt, toPt, color, len) {
+      const dx = toPt[0] - fromPt[0];
+      const dy = toPt[1] - fromPt[1];
+      if (Math.hypot(dx, dy) < 0.8) return;
+      const angle = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.translate(toPt[0], toPt[1]);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-len, -len * 0.6);
+      ctx.lineTo(-len, len * 0.6);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Crisp miniature English 4-line copybook SVG preview (used for Home Cards, Top Badge & Celebration!)
+    function renderCopybookSVG(str, { strokeColor = '#18181B', showGrid = true, className = '' } = {}) {
+      const item = composeItem(str);
+      const W = item.boxW;
+      const H = item.boxH;
+      let gridMarkup = '';
+      if (showGrid) {
+        gridMarkup = `
+          <rect x="0" y="${LINE_MID}" width="${W}" height="${LINE_BASE - LINE_MID}" fill="rgba(250,204,21,0.14)" />
+          <line x1="0" y1="${LINE_TOP}" x2="${W}" y2="${LINE_TOP}" stroke="#EAB308" stroke-width="1.3" />
+          <line x1="0" y1="${LINE_MID}" x2="${W}" y2="${LINE_MID}" stroke="#CA8A04" stroke-width="1.2" stroke-dasharray="4 3.5" />
+          <line x1="0" y1="${LINE_BASE}" x2="${W}" y2="${LINE_BASE}" stroke="#F87171" stroke-width="1.7" />
+          <line x1="0" y1="${LINE_BOT}" x2="${W}" y2="${LINE_BOT}" stroke="#EAB308" stroke-width="1.3" />
+        `;
+      }
+      const strokeMarkup = item.strokes.map((st) => {
+        if (st.isDot) {
+          const [x, y] = st.pts[0];
+          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(STROKE_LOGICAL_W * 0.62).toFixed(1)}" fill="${strokeColor}" />`;
+        }
+        const d = st.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+        return `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${STROKE_LOGICAL_W}" stroke-linecap="round" stroke-linejoin="round" />`;
+      }).join('');
+
+      return `<svg class="${className}" viewBox="0 0 ${W} ${H}" aria-label="${str}">${gridMarkup}${strokeMarkup}</svg>`;
+    }
+
+    // =========================================================================
+    // 6. HOME PAGE
+    // =========================================================================
+    function renderHome() {
+      const total = CATEGORIES.reduce((n, c) => n + c.items.length, 0);
+      $('homeStats').textContent = `⭐ ${doneItems.size} / ${total}`;
+
+      $('themeTabs').innerHTML = CATEGORIES.map((c, i) => {
+        const doneCnt = c.items.filter((w) => doneItems.has(w)).length;
+        return `<button type="button" class="tab ${i === curCat ? 'on' : ''}" data-i="${i}">
+          <span class="ic">${c.icon}</span>
+          <span>${c.name}</span>
+          <span class="sub">${c.sub}</span>
+          <span class="cnt">${doneCnt}/${c.items.length} ⭐</span>
+        </button>`;
+      }).join('');
+
+      const cat = CATEGORIES[curCat];
+      const makeCard = (w) => {
+        const isDone = doneItems.has(w);
+        return `
+          <button type="button" class="word-card ${isDone ? 'done-card' : ''}" data-w="${w}" title="${w}">
+            ${renderCopybookSVG(w)}
+            ${isDone ? '<span class="star">⭐</span>' : ''}
+          </button>`;
+      };
+
+      if (cat.id === 'num') {
+        $('rangeBarWrap').innerHTML = `
+          <div class="range-bar" id="numRangeBar">
+            ${NUM_RANGES.map((r) => `
+              <button type="button" class="range-pill ${r.id === curNumRange ? 'on' : ''}" data-r="${r.id}">${r.label}</button>
+            `).join('')}
+          </div>`;
+
+        const activeRange = NUM_RANGES.find((r) => r.id === curNumRange) || NUM_RANGES[0];
+        if (curNumRange === 'all') {
+          $('wordGridWrap').innerHTML = NUM_SECTIONS.map((sec) => {
+            const slice = cat.items.slice(sec.min, sec.max + 1);
+            const doneInSec = slice.filter((w) => doneItems.has(w)).length;
+            return `
+              <div class="sub-heading">
+                <span>${sec.title}</span>
+                <span style="font-size:13px;">${doneInSec}/${slice.length} ⭐</span>
+              </div>
+              <div class="word-grid wide-cards">${slice.map(makeCard).join('')}</div>`;
+          }).join('');
+        } else {
+          const slice = cat.items.slice(activeRange.min, activeRange.max + 1);
+          const doneInSec = slice.filter((w) => doneItems.has(w)).length;
+          $('wordGridWrap').innerHTML = `
+            <div class="sub-heading">
+              <span>🔢 數字 ${activeRange.label}</span>
+              <span style="font-size:13px;">${doneInSec}/${slice.length} ⭐</span>
+            </div>
+            <div class="word-grid wide-cards">${slice.map(makeCard).join('')}</div>`;
+        }
+      } else {
+        $('rangeBarWrap').innerHTML = '';
+        const doneCnt = cat.items.filter((w) => doneItems.has(w)).length;
+        $('wordGridWrap').innerHTML = `
+          <div class="sub-heading">
+            <span>${cat.icon} ${cat.name}（${cat.sub}）</span>
+            <span style="font-size:13px;">${doneCnt}/${cat.items.length} ⭐</span>
+          </div>
+          <div class="word-grid">${cat.items.map(makeCard).join('')}</div>`;
+      }
+    }
+
+    $('themeTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('.tab');
+      if (!b) return;
+      curCat = Number(b.dataset.i);
+      renderHome();
+    });
+
+    $('rangeBarWrap').addEventListener('click', (e) => {
+      const b = e.target.closest('.range-pill');
+      if (!b) return;
+      curNumRange = b.dataset.r;
+      renderHome();
+    });
+
+    $('wordGridWrap').addEventListener('click', (e) => {
+      const b = e.target.closest('.word-card');
+      if (!b) return;
+      const idx = CATEGORIES[curCat].items.indexOf(b.dataset.w);
+      if (idx >= 0) openItem(curCat, idx);
+    });
+
+    // =========================================================================
+    // 7. PRACTICE PAGE FLOW & STEP 1 CANVAS STROKE ANIMATION
+    // =========================================================================
+    function stopDemoAnim() {
+      if (S.demoRaf) { cancelAnimationFrame(S.demoRaf); S.demoRaf = null; }
+      if (S.demoTimer) { clearTimeout(S.demoTimer); S.demoTimer = null; }
+    }
+
+    function cleanupPractice() {
+      S.token++;
+      stopDemoAnim();
+      S.blankBoxes.forEach((b) => {
+        if (b.peekTimer) clearTimeout(b.peekTimer);
+        if (b.peekInterval) clearInterval(b.peekInterval);
+      });
+      S.traceBoxes = [];
+      S.blankBoxes = [];
+      S.row1Unlocked = false;
+      S.row2Unlocked = false;
+    }
+
+    function openItem(catIdx, itemIdx) {
+      S.cat = catIdx;
+      S.idx = itemIdx;
+      S.text = CATEGORIES[catIdx].items[itemIdx];
+      S.composed = composeItem(S.text);
+      $('home').classList.add('hidden');
+      $('practice').classList.remove('hidden');
+      $('celebrate').classList.remove('show');
+      window.scrollTo(0, 0);
+      renderPractice();
+    }
+
+    function goHome() {
+      cleanupPractice();
+      $('practice').classList.add('hidden');
+      $('celebrate').classList.remove('show');
+      $('home').classList.remove('hidden');
+      renderHome();
+    }
+
+    function drawDemoFrame(completedCount, activeIdx, activePortion) {
+      const canvas = $('demoCanvas');
+      const { boxW, boxH, strokes } = S.composed;
+      const { ctx, cssW, cssH, scale } = setupCopybookCanvas(canvas, boxW, boxH);
+      drawCopybookGrid(ctx, cssW, cssH, scale);
+
+      // 1. Light outline of all strokes
+      strokes.forEach((st) => {
+        drawLogicalStroke(ctx, st, scale, '#E2E8F0', 1.0, 1);
+      });
+
+      // 2. Completed strokes in Pikachu black
+      for (let i = 0; i < completedCount && i < strokes.length; i++) {
+        drawLogicalStroke(ctx, strokes[i], scale, '#18181B', 1.0, 1);
+      }
+
+      // 3. Currently animating stroke + glowing electric yellow pen tip
+      if (activeIdx >= 0 && activeIdx < strokes.length) {
+        const st = strokes[activeIdx];
+        drawLogicalStroke(ctx, st, scale, '#18181B', 1.04, activePortion);
+
+        // Start number badge
+        const startPt = st.pts[0];
+        const bR = Math.max(8, scale * 4.4);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(startPt[0] * scale, startPt[1] * scale, bR, 0, Math.PI * 2);
+        ctx.fillStyle = '#EF4444';
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `bold ${Math.round(bR * 1.15)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(activeIdx + 1), startPt[0] * scale, startPt[1] * scale + 0.5);
+        ctx.restore();
+
+        // Moving pen tip indicator
+        if (!st.isDot) {
+          const partial = slicePolylineByRatio(st.pts, activePortion);
+          const tip = partial[partial.length - 1];
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(tip[0] * scale, tip[1] * scale, Math.max(5.5, scale * 3.1), 0, Math.PI * 2);
+          ctx.fillStyle = '#FFD400';
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = '#18181B';
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    function playDemoAnimation(tok, unlockAfter) {
+      stopDemoAnim();
+      const strokes = S.composed.strokes;
+      let si = 0;
+
+      function runStroke() {
+        if (tok !== S.token) return;
+        if (si >= strokes.length) {
+          drawDemoFrame(strokes.length, -1, 1);
+          $('sec0Status').textContent = '🌟';
+          if (unlockAfter && !S.row1Unlocked) {
+            unlockRow1();
+          }
+          return;
+        }
+
+        const st = strokes[si];
+        const len = st.isDot ? 15 : polylineLength(st.pts);
+        const speedMul = slowDemo ? 1.22 : 0.72;
+        const duration = Math.max(320, Math.min(1050, len * 11 * speedMul));
+        const pauseAfter = slowDemo ? 250 : 140;
+        const t0 = performance.now();
+
+        function tick(now) {
+          if (tok !== S.token) return;
+          const p = Math.min(1, (now - t0) / duration);
+          // Smooth ease-in-out
+          const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          drawDemoFrame(si, si, eased);
+          if (p < 1) {
+            S.demoRaf = requestAnimationFrame(tick);
+          } else {
+            drawDemoFrame(si + 1, -1, 1);
+            si++;
+            S.demoTimer = setTimeout(runStroke, pauseAfter);
+          }
+        }
+        S.demoRaf = requestAnimationFrame(tick);
+      }
+
+      drawDemoFrame(0, -1, 0);
+      S.demoTimer = setTimeout(runStroke, 240);
+    }
+
+    function renderPractice() {
+      cleanupPractice();
+      const tok = S.token;
+      const cat = CATEGORIES[S.cat];
+      const item = S.composed;
+
+      // Top bar badge
+      $('currentBadge').innerHTML = `
+        ${renderCopybookSVG(S.text, { className: 'badge-svg' })}
+        <div class="badge-meta">
+          <span class="badge-cat">${cat.icon} ${cat.name}</span>
+          <span class="badge-label">${S.text}</span>
+        </div>
+      `;
+
+      // Quick uppercase <-> lowercase toggle button when practicing letters
+      const caseBtn = $('caseToggleBtn');
+      if (cat.id === 'upper') {
+        caseBtn.classList.remove('hidden');
+        caseBtn.textContent = `⇄ 細楷 ${S.text.toLowerCase()}`;
+        caseBtn.onclick = () => openItem(1, S.idx);
+      } else if (cat.id === 'lower') {
+        caseBtn.classList.remove('hidden');
+        caseBtn.textContent = `⇄ 大楷 ${S.text.toUpperCase()}`;
+        caseBtn.onclick = () => openItem(0, S.idx);
+      } else {
+        caseBtn.classList.add('hidden');
+      }
+
+      $('demoUnitLabel').textContent = cat.unitLabel;
+      $('strokeCount').textContent = item.strokes.length;
+      $('sec0Status').textContent = '';
+      $('sec2Status').textContent = '🔒';
+      $('sec1').classList.add('locked');
+      $('sec2').classList.add('locked');
+
+      // Size demo box proportionally to item aspect ratio (100, 132, or 164 wide)
+      const demoBox = $('demoBox');
+      const demoH = 204;
+      const demoW = Math.min(340, Math.round((item.boxW / item.boxH) * demoH));
+      demoBox.style.width = demoW + 'px';
+      demoBox.style.height = demoH + 'px';
+
+      $('replayBtn').onclick = () => { speakItem(S.cat, S.text); playDemoAnimation(tok, false); };
+      demoBox.onclick = () => { speakItem(S.cat, S.text); playDemoAnimation(tok, false); };
+      $('speedBtn').onclick = () => {
+        slowDemo = !slowDemo;
+        $('speedBtn').textContent = slowDemo ? '🐢 慢速' : '🐇 正常';
+        playDemoAnimation(tok, false);
+      };
+
+      // Build Row 1 (3 Guided Dot-to-Dot Copybook Boxes)
+      const rowTrace = $('rowTrace');
+      rowTrace.className = 'practice-row' + (item.boxW > 135 ? ' wide-3' : '');
+      rowTrace.innerHTML = '';
+      for (let i = 0; i < BOXES_PER_ROW; i++) {
+        rowTrace.appendChild(createTraceBox(item, i, tok));
+      }
+
+      // Build Row 2 (3 Blank Copybook Boxes)
+      const rowBlank = $('rowBlank');
+      rowBlank.className = 'practice-row' + (item.boxW > 135 ? ' wide-3' : '');
+      rowBlank.innerHTML = '';
+      for (let i = 0; i < BOXES_PER_ROW; i++) {
+        rowBlank.appendChild(createBlankBox(item, i, tok));
+      }
+
+      requestAnimationFrame(() => {
+        drawDemoFrame(0, -1, 0);
+        S.traceBoxes.forEach((b) => b.redraw());
+        S.blankBoxes.forEach((b) => b.redraw());
+      });
+
+      setTimeout(() => {
+        if (tok === S.token) {
+          speakItem(S.cat, S.text);
+          playDemoAnimation(tok, true);
+        }
+      }, 320);
+    }
+
+    function unlockRow1() {
+      S.row1Unlocked = true;
+      $('sec1').classList.remove('locked');
+      highlightNextTraceBox();
+      $('sec1').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function highlightNextTraceBox() {
+      const next = S.traceBoxes.find((b) => !b.completed);
+      S.traceBoxes.forEach((b) => {
+        b.frame.classList.remove('active', 'wait');
+        if (b.completed) {
+          b.frame.classList.add('ok');
+        } else if (b === next) {
+          b.frame.classList.add('active');
+        } else {
+          b.frame.classList.add('wait');
+        }
+      });
+    }
+
+    function unlockRow2() {
+      if (S.row2Unlocked) return;
+      S.row2Unlocked = true;
+      $('sec2').classList.remove('locked');
+      $('sec2Status').textContent = '';
+      highlightNextBlankBox();
+      $('sec2').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function highlightNextBlankBox() {
+      const next = S.blankBoxes.find((b) => !b.completed);
+      S.blankBoxes.forEach((b) => {
+        b.frame.classList.remove('active', 'wait');
+        if (b.completed) {
+          b.frame.classList.add('ok');
+        } else if (b === next) {
+          b.frame.classList.add('active');
+        } else {
+          b.frame.classList.add('wait');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. ROW 1: GUIDED DOT-TO-DOT TRACING ON ENGLISH 4-LINE COPYBOOK
+    // =========================================================================
+    function createTraceBox(item, idx, tok) {
+      const { boxW, boxH, strokes } = item;
+      const sampledTargets = strokes.map((st) =>
+        st.isDot ? [st.pts[0]] : resamplePolyline(st.pts, 2.4)
+      );
+
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.innerHTML = `
+        <div class="copybook-box wait" data-frame style="aspect-ratio: ${boxW} / ${boxH};">
+          <canvas></canvas>
+          <div class="box-pill" data-pill>第 1/${strokes.length} 筆</div>
+          <div class="star-stamp hidden" data-star>⭐</div>
+        </div>
+        <div class="cell-actions">
+          <span class="cell-label">點連線第 ${idx + 1} 格</span>
+          <button type="button" class="btn sm" data-clear>🔄 重寫</button>
+        </div>
+      `;
+
+      const frame = cell.querySelector('[data-frame]');
+      const canvas = cell.querySelector('canvas');
+      const pill = cell.querySelector('[data-pill]');
+      const star = cell.querySelector('[data-star]');
+      const clearBtn = cell.querySelector('[data-clear]');
+
+      const state = {
+        idx,
+        frame,
+        completed: false,
+        currentStroke: 0,
+        drawing: false,
+        userTrail: [],
+        hitSet: new Set(),
+        redraw: null
+      };
+
+      function updatePill() {
+        if (state.completed) {
+          pill.textContent = '完成！';
+          pill.classList.add('done');
+          star.classList.remove('hidden');
+        } else {
+          pill.textContent = `第 ${state.currentStroke + 1}/${strokes.length} 筆`;
+          pill.classList.remove('done');
+          star.classList.add('hidden');
+        }
+      }
+
+      function redraw() {
+        const { ctx, cssW, cssH, scale } = setupCopybookCanvas(canvas, boxW, boxH);
+        drawCopybookGrid(ctx, cssW, cssH, scale);
+
+        // 1. All strokes background / completed / active halo
+        strokes.forEach((st, i) => {
+          if (i < state.currentStroke || state.completed) {
+            drawLogicalStroke(ctx, st, scale, inkColor, 1.0, 1);
+          } else if (i === state.currentStroke) {
+            drawLogicalStroke(ctx, st, scale, 'rgba(34, 197, 94, 0.24)', 1.55, 1);
+          } else {
+            drawLogicalStroke(ctx, st, scale, 'rgba(148, 163, 184, 0.28)', 1.0, 1);
+          }
+        });
+
+        // 2. Active stroke dotted guide + direction arrow + red numbered start badge
+        if (!state.completed && state.currentStroke < strokes.length) {
+          const st = strokes[state.currentStroke];
+          const cPts = st.pts.map(([x, y]) => [x * scale, y * scale]);
+
+          if (!st.isDot) {
+            // Dashed green centerline
+            ctx.save();
+            ctx.beginPath();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = Math.max(2.2, scale * 1.45);
+            ctx.setLineDash([scale * 2.4, scale * 2.4]);
+            ctx.moveTo(cPts[0][0], cPts[0][1]);
+            for (let k = 1; k < cPts.length; k++) ctx.lineTo(cPts[k][0], cPts[k][1]);
+            ctx.stroke();
+            ctx.restore();
+
+            // Guide dots along stroke
+            const dotPts = resamplePolyline(cPts, Math.max(12, scale * 8.2));
+            const dotR = Math.max(2.6, scale * 1.55);
+            dotPts.forEach((pt, di) => {
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(pt[0], pt[1], dotR, 0, Math.PI * 2);
+              ctx.fillStyle = di === 0 ? '#EF4444' : '#10B981';
+              ctx.fill();
+              ctx.restore();
+            });
+
+            // Direction arrowhead (placed partway along closed loops so it isn't hidden under badge 1)
+            if (cPts.length >= 2) {
+              const isClosedLoop = dist(cPts[0], cPts[cPts.length - 1]) < scale * 11;
+              if (isClosedLoop && cPts.length >= 6) {
+                const midIdx = Math.max(2, Math.floor(cPts.length * 0.24));
+                drawArrowHead(ctx, cPts[midIdx - 2], cPts[midIdx], '#10B981', Math.max(9, scale * 5.2));
+              } else {
+                const endPt = cPts[cPts.length - 1];
+                let prevPt = cPts[cPts.length - 2];
+                for (let k = cPts.length - 2; k >= 0; k--) {
+                  if (dist(cPts[k], endPt) >= scale * 2.5) {
+                    prevPt = cPts[k];
+                    break;
+                  }
+                }
+                drawArrowHead(ctx, prevPt, endPt, '#10B981', Math.max(9, scale * 5.2));
+              }
+            }
+          }
+
+          // Red numbered start badge (for dot strokes like i/j, tapping it completes the dot!)
+          const sPt = cPts[0];
+          const badgeR = Math.max(8.5, scale * 4.8);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sPt[0], sPt[1], badgeR, 0, Math.PI * 2);
+          ctx.fillStyle = '#EF4444';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `bold ${Math.round(badgeR * 1.15)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(state.currentStroke + 1), sPt[0], sPt[1] + 0.5);
+          ctx.restore();
+        }
+
+        // 3. Live user ink trail while tracing
+        if (state.userTrail.length > 1 && !state.completed) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = inkColor;
+          ctx.lineWidth = STROKE_LOGICAL_W * scale * 1.15;
+          ctx.moveTo(state.userTrail[0][0] * scale, state.userTrail[0][1] * scale);
+          for (let k = 1; k < state.userTrail.length; k++) {
+            ctx.lineTo(state.userTrail[k][0] * scale, state.userTrail[k][1] * scale);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      state.redraw = redraw;
+
+      function getLogicalPt(e) {
+        const rect = canvas.getBoundingClientRect();
+        return [
+          ((e.clientX - rect.left) / rect.width) * boxW,
+          ((e.clientY - rect.top) / rect.height) * boxH
+        ];
+      }
+
+      function recordPointer(e) {
+        const pt = getLogicalPt(e);
+        state.userTrail.push(pt);
+        const targets = sampledTargets[state.currentStroke];
+        const st = strokes[state.currentStroke];
+        const hitRadius = st.isDot ? 14 : 13.5; // generous for 4-year-old fingers & stylus
+        for (let i = 0; i < targets.length; i++) {
+          if (!state.hitSet.has(i) && dist(pt, targets[i]) <= hitRadius) {
+            state.hitSet.add(i);
+          }
+        }
+      }
+
+      function finishStroke() {
+        if (state.completed) return;
+        const targets = sampledTargets[state.currentStroke];
+        const coverage = state.hitSet.size / Math.max(1, targets.length);
+        if (coverage >= 0.48) {
+          playStrokeChime(state.currentStroke);
+          state.currentStroke++;
+          state.userTrail = [];
+          state.hitSet.clear();
+
+          if (state.currentStroke >= strokes.length) {
+            state.completed = true;
+            playTone([523.25, 659.25, 783.99], 0.11);
+            updatePill();
+            highlightNextTraceBox();
+            if (S.traceBoxes.every((b) => b.completed)) {
+              setTimeout(() => { if (tok === S.token) unlockRow2(); }, 500);
+            }
+          } else {
+            updatePill();
+          }
+        } else {
+          state.userTrail = [];
+          state.hitSet.clear();
+        }
+        redraw();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.completed || !S.row1Unlocked) return;
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        state.drawing = true;
+        state.userTrail = [];
+        state.hitSet.clear();
+        recordPointer(e);
+        redraw();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.drawing || state.completed) return;
+        e.preventDefault();
+        recordPointer(e);
+        redraw();
+      });
+
+      const endDraw = (e) => {
+        if (!state.drawing) return;
+        state.drawing = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        finishStroke();
+      };
+      canvas.addEventListener('pointerup', endDraw);
+      canvas.addEventListener('pointercancel', endDraw);
+
+      clearBtn.addEventListener('click', () => {
+        state.completed = false;
+        state.currentStroke = 0;
+        state.userTrail = [];
+        state.hitSet.clear();
+        frame.classList.remove('ok');
+        updatePill();
+        highlightNextTraceBox();
+        redraw();
+      });
+
+      updatePill();
+      S.traceBoxes.push(state);
+      return cell;
+    }
+
+    // =========================================================================
+    // 9. ROW 2: FREEHAND BLANK ENGLISH 4-LINE COPYBOOK PRACTICE
+    // =========================================================================
+    function createBlankBox(item, idx, tok) {
+      const { boxW, boxH, strokes } = item;
+
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.innerHTML = `
+        <div class="copybook-box wait" data-frame style="aspect-ratio: ${boxW} / ${boxH};">
+          <canvas></canvas>
+          <button type="button" class="peek-btn" data-peek>👀 提示</button>
+          <div class="star-stamp hidden" data-star>⭐</div>
+        </div>
+        <div class="cell-actions blank-actions">
+          <button type="button" class="btn green done-btn" data-done disabled>✓ 寫好了！</button>
+          <button type="button" class="btn clear-btn" data-clear>🔄 重寫</button>
+        </div>
+      `;
+
+      const frame = cell.querySelector('[data-frame]');
+      const canvas = cell.querySelector('canvas');
+      const peekBtn = cell.querySelector('[data-peek]');
+      const star = cell.querySelector('[data-star]');
+      const clearBtn = cell.querySelector('[data-clear]');
+      const doneBtn = cell.querySelector('[data-done]');
+
+      const state = {
+        idx,
+        frame,
+        completed: false,
+        drawing: false,
+        paths: [],
+        totalInkLen: 0,
+        peeking: false,
+        peekTimer: null,
+        peekInterval: null,
+        redraw: null
+      };
+
+      function stopPeek() {
+        if (state.peekTimer) { clearTimeout(state.peekTimer); state.peekTimer = null; }
+        if (state.peekInterval) { clearInterval(state.peekInterval); state.peekInterval = null; }
+        state.peeking = false;
+        peekBtn.classList.remove('peeking');
+        peekBtn.textContent = '👀 提示';
+      }
+
+      function updateBtn() {
+        const hasWritten = state.totalInkLen >= 14;
+        if (state.completed) {
+          doneBtn.disabled = true;
+          doneBtn.textContent = '⭐ 已完成';
+          star.classList.remove('hidden');
+        } else if (hasWritten) {
+          doneBtn.disabled = false;
+          doneBtn.textContent = '✓ 寫好了！';
+          star.classList.add('hidden');
+        } else {
+          doneBtn.disabled = true;
+          doneBtn.textContent = '✓ 寫好了！';
+          star.classList.add('hidden');
+        }
+      }
+
+      function redraw() {
+        const { ctx, cssW, cssH, scale } = setupCopybookCanvas(canvas, boxW, boxH);
+        drawCopybookGrid(ctx, cssW, cssH, scale);
+
+        // Optional 5-second copybook silhouette peek
+        if (state.peeking) {
+          strokes.forEach((st) => {
+            drawLogicalStroke(ctx, st, scale, 'rgba(202, 138, 4, 0.35)', 1.0, 1);
+          });
+        }
+
+        // User's freehand strokes (stored in logical boxW x boxH coords)
+        state.paths.forEach((p) => {
+          if (p.pts.length === 1) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(p.pts[0][0] * scale, p.pts[0][1] * scale, STROKE_LOGICAL_W * scale * 0.55, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+            ctx.restore();
+            return;
+          }
+          if (p.pts.length < 2) return;
+          ctx.save();
+          ctx.beginPath();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = STROKE_LOGICAL_W * scale * 1.1;
+          ctx.moveTo(p.pts[0][0] * scale, p.pts[0][1] * scale);
+          for (let k = 1; k < p.pts.length; k++) {
+            ctx.lineTo(p.pts[k][0] * scale, p.pts[k][1] * scale);
+          }
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      state.redraw = redraw;
+
+      function getLogicalPt(e) {
+        const rect = canvas.getBoundingClientRect();
+        return [
+          ((e.clientX - rect.left) / rect.width) * boxW,
+          ((e.clientY - rect.top) / rect.height) * boxH
+        ];
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!S.row2Unlocked) return;
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        state.drawing = true;
+        state.paths.push({ pts: [getLogicalPt(e)], color: inkColor });
+        redraw();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.drawing) return;
+        e.preventDefault();
+        const pt = getLogicalPt(e);
+        const cur = state.paths[state.paths.length - 1];
+        const prev = cur.pts[cur.pts.length - 1];
+        const seg = dist(prev, pt);
+        if (seg >= 0.7) {
+          cur.pts.push(pt);
+          state.totalInkLen += seg;
+          redraw();
+          if (!state.completed && state.totalInkLen >= 14) {
+            updateBtn();
+          }
+        }
+      });
+
+      const endDraw = (e) => {
+        if (!state.drawing) return;
+        state.drawing = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+      canvas.addEventListener('pointerup', endDraw);
+      canvas.addEventListener('pointercancel', endDraw);
+
+      peekBtn.addEventListener('click', () => {
+        stopPeek();
+        state.peeking = true;
+        let remain = 5;
+        peekBtn.classList.add('peeking');
+        peekBtn.textContent = `👀 提示 ${remain}s`;
+        redraw();
+
+        state.peekInterval = setInterval(() => {
+          remain--;
+          if (remain > 0) {
+            peekBtn.textContent = `👀 提示 ${remain}s`;
+          }
+        }, 1000);
+
+        state.peekTimer = setTimeout(() => {
+          stopPeek();
+          redraw();
+        }, 5000);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state.completed = false;
+        state.paths = [];
+        state.totalInkLen = 0;
+        frame.classList.remove('ok');
+        updateBtn();
+        highlightNextBlankBox();
+        redraw();
+      });
+
+      doneBtn.addEventListener('click', () => {
+        if (state.completed || state.totalInkLen < 14) return;
+        stopPeek();
+        state.completed = true;
+        playTone([523.25, 659.25, 783.99], 0.11);
+        updateBtn();
+        highlightNextBlankBox();
+        redraw();
+
+        if (S.blankBoxes.every((b) => b.completed)) {
+          $('sec2Status').textContent = '🌟';
+          doneItems.add(S.text);
+          saveDone();
+          setTimeout(() => { if (tok === S.token) celebrate(); }, 450);
+        }
+      });
+
+      updateBtn();
+      S.blankBoxes.push(state);
+      return cell;
+    }
+
+    // =========================================================================
+    // 10. PIKACHU CELEBRATION
+    // =========================================================================
+    function celebrate() {
+      const text = S.text || CATEGORIES[curCat].items[0];
+      const praise = PRAISE_LINES[Math.floor(Math.random() * PRAISE_LINES.length)](text);
+
+      $('celebPraise').textContent = praise;
+      $('celebWordBox').innerHTML = renderCopybookSVG(text);
+
+      const cel = $('celebrate');
+      cel.classList.add('show');
+
+      // Joyful fanfare & Cantonese praise
+      playTone([523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5], 0.13);
+      setTimeout(() => speakText(praise, 'zh-HK'), 450);
+
+      // Confetti shower
+      const colors = ['#FFD400', '#18181B', '#FDE047', '#EF4444', '#CA8A04', '#FFFFFF'];
+      for (let k = 0; k < 56; k++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[k % colors.length];
+        c.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+        c.style.animationDelay = (Math.random() * 0.9) + 's';
+        cel.appendChild(c);
+        setTimeout(() => c.remove(), 5500);
+      }
+    }
+
+    function nextItem() {
+      let { cat, idx } = S;
+      idx++;
+      if (idx >= CATEGORIES[cat].items.length) {
+        cat = (cat + 1) % CATEGORIES.length;
+        idx = 0;
+      }
+      curCat = cat;
+      openItem(cat, idx);
+    }
+
+    // =========================================================================
+    // 11. GLOBAL CONTROLS
+    // =========================================================================
+    function syncSoundUI() {
+      $('homeSoundBtn').textContent = soundEnabled ? '🔊 音效開' : '🔇 靜音';
+      $('practiceSoundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      syncSoundUI();
+    }
+
+    $('homeSoundBtn').onclick = toggleSound;
+    $('practiceSoundBtn').onclick = toggleSound;
+
+    $('homeAccentBtn').onclick = () => {
+      engAccent = engAccent === 'en-GB' ? 'en-US' : 'en-GB';
+      $('homeAccentBtn').textContent = engAccent === 'en-GB' ? '🗣️ 英式英語 (UK)' : '🗣️ 美式英語 (US)';
+      speakText(engAccent === 'en-GB' ? 'British English' : 'American English', engAccent);
+    };
+
+    $('backBtn').onclick = goHome;
+    $('homeBtn').onclick = goHome;
+    $('againBtn').onclick = () => openItem(S.cat, S.idx);
+    $('nextBtn').onclick = nextItem;
+    $('speakBtn').onclick = () => speakItem(S.cat, S.text);
+
+    $('previewCelebBtn').onclick = () => {
+      if (!S.text) { S.cat = curCat; S.idx = 0; S.text = CATEGORIES[curCat].items[0]; }
+      celebrate();
+    };
+
+    // Ink color picker
+    $('inkPicker').addEventListener('click', (e) => {
+      const btn = e.target.closest('.ink-dot');
+      if (!btn) return;
+      inkColor = btn.dataset.color;
+      $('inkPicker').querySelectorAll('.ink-dot').forEach((d) => d.classList.remove('on'));
+      btn.classList.add('on');
+      S.traceBoxes.forEach((b) => b.redraw());
+    });
+
+    window.addEventListener('resize', () => {
+      if (!S.composed) return;
+      drawDemoFrame(S.composed.strokes.length, -1, 1);
+      S.traceBoxes.forEach((b) => b.redraw());
+      S.blankBoxes.forEach((b) => b.redraw());
+    });
+
+    // Boot
+    renderHome();
+  </script>
+</body>
+</html>
